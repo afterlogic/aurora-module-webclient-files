@@ -845,6 +845,18 @@ CFilesView.prototype.onEmptyFolderDrop = function (folderData) {
   }
 }
 
+CFilesView.prototype.rejectFileDrop = function (view, event) {
+  const { dataTransfer } = event.originalEvent || event
+  if (this.isCreateAllowed() || !dataTransfer?.types.includes('Files')) {
+    return true
+  }
+
+  if (event.type === 'dragover') {
+    dataTransfer.dropEffect = 'none'
+  }
+  return false
+}
+
 /**
  * @param {Object} oFile
  * @param {Object} oEvent
