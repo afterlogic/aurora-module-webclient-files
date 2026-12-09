@@ -1,0 +1,58 @@
+.panel.storages_panel {
+  min-width: 200px;
+
+  .panel_bottom {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    padding: 0 0 4px;
+    min-height: 24px;
+  }
+
+  .quota_visible .panel_bottom {
+    height: 42px;
+  }
+
+  .quota_visible.quota_has_text_below .panel_bottom {
+    height: 60px;
+  }
+
+  .title {
+    .icon {
+      .init-icon-font();
+
+      &::before {
+        display: inline-block;
+        font-size: 18px;
+        line-height: 1;
+        vertical-align: middle;
+      }
+    }
+
+    .icon.typepersonal::before {
+      content: '\e618';
+    }
+
+    .icon.typecorporate::before {
+      content: '\e629';
+    }
+
+    .icon.typeshared::before {
+      content: '\e912';
+    }
+
+    .icon.typetrash::before {
+      content: '\e612';
+    }
+
+    .icon.typefavorites::before {
+      content: '\e613';
+    }
+
+    .icon.typegoogle::before,
+    .icon.typedropbox::before,
+    .icon.typeencrypted::before {
+      content: '\e618';
+    }
+  }
+}

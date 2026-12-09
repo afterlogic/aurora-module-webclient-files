@@ -1,0 +1,125 @@
+.panel.files {
+  position: relative;
+  min-width: 340px;
+
+  &.dragover .items_list .item > .mask {
+    display: block;
+  }
+
+  .uploader_mask {
+    box-sizing: border-box;
+    color: #d3b910;
+    background: #fffdd6;
+    font-size: 18pt;
+    height: 100%;
+    left: 0;
+    opacity: 0;
+    padding: 11px;
+    position: absolute;
+    text-align: center;
+    top: 0;
+    transition: opacity 250ms ease 0s;
+    visibility: hidden;
+    width: 100%;
+    z-index: 1000;
+
+    &.active {
+      opacity: 0.5;
+      visibility: visible;
+    }
+
+    .inner {
+      box-sizing: border-box;
+      border: 3px dashed #e2da36;
+      border-radius: 5px;
+      height: 100%;
+    }
+  }
+
+  .scroll-wrap,
+  .scroll-inner {
+    position: relative;
+  }
+
+  .pathway {
+    background: #ffffff;
+    border-bottom: 1px solid #d5d5d5;
+    padding: 6px 10px 6px 30px;
+
+    html.rtl & {
+      padding-left: 10px;
+      padding-right: 30px;
+    }
+
+    a,
+    b {
+      display: inline-block;
+      font-size: 10pt;
+      height: 1em;
+      line-height: 100%;
+      padding: 2px 4px;
+      vertical-align: text-top;
+    }
+  }
+
+  .files-panel-center {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .files-list-pane {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    position: relative;
+    width: 100%;
+
+    > .uploader_mask {
+      bottom: 0;
+      height: auto;
+      pointer-events: none;
+      right: 0;
+      width: auto;
+
+      &.active {
+        pointer-events: auto;
+      }
+    }
+
+    > .scroll-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+  }
+
+  .folder_stats {
+    color: #929292;
+  }
+
+  .dragHandle {
+    -webkit-user-drag: none;
+    user-select: none;
+
+    img,
+    a {
+      -webkit-user-drag: none;
+    }
+  }
+
+  .items_list {
+    .items_sub_list {
+      font-size: 0;
+      padding: 10px;
+    }
+  }
+}
+
+body.files-pointer-drag-active {
+  cursor: move !important;
+}

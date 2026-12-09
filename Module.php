@@ -135,14 +135,26 @@ class Module extends \Aurora\System\Module\AbstractWebclientModule
                             if ($oApiIntegrator) {
                                 $oCoreClientModule = \Aurora\System\Api::GetModule('CoreWebclient');
                                 if ($oCoreClientModule instanceof \Aurora\System\Module\AbstractModule) {
+                                    $oSettings = &\Aurora\System\Api::GetSettings();
+                                    $sFrameOptions = $oSettings->XFrameOptions;
+                                    if (0 < \strlen($sFrameOptions)) {
+                                        @\header('X-Frame-Options: ' . $sFrameOptions);
+                                    }
+
+                                    $sVueHtml = $oCoreClientModule instanceof \Aurora\Modules\CoreWebclient\Module
+                                        ? $oCoreClientModule->RenderVueDesktop([
+                                            'Files' => [
+                                                'PublicHash' => $sHash,
+                                                'PublicIsFolder' => true,
+                                                'PublicFolderName' => $sName,
+                                            ],
+                                        ])
+                                        : null;
+                                    if ($sVueHtml !== null) {
+                                        return $sVueHtml;
+                                    }
                                     $sResult = \file_get_contents($oCoreClientModule->GetPath() . '/templates/Index.html');
                                     if (\is_string($sResult)) {
-                                        $oSettings = &\Aurora\System\Api::GetSettings();
-                                        $sFrameOptions = $oSettings->XFrameOptions;
-                                        if (0 < \strlen($sFrameOptions)) {
-                                            @\header('X-Frame-Options: ' . $sFrameOptions);
-                                        }
-
                                         $aConfig = array(
                                             'public_app' => true,
                                             'modules_list' => $oApiIntegrator->GetModulesForEntry('FilesWebclient')

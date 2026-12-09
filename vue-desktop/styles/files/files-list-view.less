@@ -1,0 +1,148 @@
+.panel.files .items_list .items_sub_list.item_list_table_view {
+  float: left;
+  width: 100%;
+  padding: 0 !important;
+
+  .item {
+    cursor: default !important;
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0;
+    text-align: left !important;
+
+    a {
+      color: #4477bb;
+
+      &:hover {
+        color: darken(#4477bb, 15%);
+        text-decoration: none;
+      }
+    }
+
+    &.deleted {
+      -webkit-transition: none;
+      -moz-transition: none;
+      -o-transition: none;
+      transition: none;
+      -webkit-transform: none;
+      transform: none;
+
+      max-height: 0 !important;
+    }
+
+    .item_content {
+      padding: 6px 16px 6px 0;
+      white-space: nowrap;
+      display: flex;
+    }
+
+    .image,
+    .name,
+    .file_states,
+    .actions,
+    .progress,
+    &.folder2 .icon {
+      display: inline-block;
+      flex-grow: 0;
+      line-height: 46px;
+      margin: 0 0 0 18px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .name {
+      overflow: hidden;
+    }
+
+    .spacer {
+      flex-grow: 1;
+    }
+
+    .actions {
+      a {
+        margin-right: 10px;
+      }
+    }
+
+    .file_states {
+      line-height: 18px;
+      margin: 14px 0 14px 12px;
+      position: initial;
+
+      .file_favorite_icon {
+        position: static;
+      }
+    }
+
+    .name {
+      font-size: 10pt;
+      line-height: inherit;
+      text-align: left;
+      margin-top: 9px;
+    }
+
+    .data {
+      color: #929292;
+      font-size: 9px;
+    }
+
+    .image {
+      height: 46px;
+      width: 60px;
+
+      img {
+        max-height: 100%;
+        max-width: 100%;
+        vertical-align: middle;
+      }
+
+      .icon {
+        vertical-align: middle;
+      }
+    }
+
+    &.folder2 {
+      .icon {
+        background: url('../../images/sprites.png');
+        background-position: -880px -400px;
+        height: 65px;
+        width: 66px;
+        margin: -5px 0 -13px -3px;
+        transform: scale(0.68);
+      }
+
+      .folder_shared_with_me_icon {
+        left: 47px;
+        top: 48%;
+
+        &:before {
+          font-size: 19px;
+        }
+      }
+    }
+
+    &.file {
+      .icon {
+        margin: -20px 0 -18px -2px;
+        transform: scale(0.6);
+      }
+
+      .file_shared_with_me_icon {
+        height: 20px;
+        left: 58px;
+        top: 10px;
+        width: 20px;
+        line-height: 18px;
+
+        &:before {
+          font-size: 18px;
+          line-height: 18px;
+        }
+      }
+    }
+  }
+}

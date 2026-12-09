@@ -1,0 +1,108 @@
+.popup.files {
+  .popup_panel {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-direction: column;
+    height: 60%;
+    max-height: calc(100vh - 40px);
+    max-width: 100%;
+    min-height: 400px;
+    min-width: 700px;
+    padding-bottom: 58px;
+    width: 80%;
+
+    > .panels,
+    > .files-picker-panels {
+      border: 1px solid #cccccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+
+      > .panel {
+        box-sizing: border-box;
+        height: 100%;
+        min-height: 0;
+        padding: 0;
+
+        &.storages_panel {
+          flex: 0 0 25%;
+          max-width: 25%;
+          min-width: 0;
+          width: 25%;
+
+          .items_list .item {
+            .title .name {
+              .fadeout();
+            }
+
+            &.selected .title .name {
+              .fadeout();
+            }
+          }
+        }
+
+        &.files {
+          flex: 1 1 75%;
+          min-width: 0;
+          width: 75%;
+        }
+
+        .panel_content {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          min-height: 0;
+        }
+
+        .middle_bar {
+          display: flex;
+          flex: 1 1 auto;
+          flex-direction: column;
+          min-height: 0;
+        }
+      }
+    }
+
+    > .buttons {
+      bottom: 20px;
+      box-sizing: border-box;
+      left: 20px;
+      position: absolute;
+      right: 20px;
+      text-align: right;
+
+      html.rtl & {
+        text-align: left;
+      }
+    }
+  }
+
+  .panel.files.picker_mode .items_list .item {
+    .file_shared_icon,
+    .file_published_icon {
+      display: none;
+    }
+  }
+}
+
+.popup.files_popup.create_link_popup {
+  .popup_panel {
+    max-width: 450px;
+
+    .image {
+      border-bottom: 0;
+    }
+  }
+}
+
+.popup.popup_save_to_files {
+  .popup_panel {
+    min-width: 700px;
+  }
+}
