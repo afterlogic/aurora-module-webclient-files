@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/vue-query'
 
 import { postFilesMethod } from '../utils/filesApi'
+import { normalizeFilesApiPath } from '../utils/filesApiPath'
 
 export interface CopyMoveFileItem {
   FromType: string
@@ -17,16 +18,21 @@ export interface CopyMoveItemsParams {
   Files: CopyMoveFileItem[]
 }
 
+function postCopyMoveItems(method: 'Copy' | 'Move', params: CopyMoveItemsParams) {
+  return postFilesMethod(method, {
+    ...params,
+    ToPath: normalizeFilesApiPath(params.ToPath),
+  })
+}
+
 export function useCopyItemsMutation() {
   return useMutation({
-    mutationFn: (params: CopyMoveItemsParams) =>
-      postFilesMethod('Copy', params as unknown as Record<string, unknown>),
+    mutationFn: (params: CopyMoveItemsParams) => postCopyMoveItems('Copy', params),
   })
 }
 
 export function useMoveItemsMutation() {
   return useMutation({
-    mutationFn: (params: CopyMoveItemsParams) =>
-      postFilesMethod('Move', params as unknown as Record<string, unknown>),
+    mutationFn: (params: CopyMoveItemsParams) => postCopyMoveItems('Move', params),
   })
 }
