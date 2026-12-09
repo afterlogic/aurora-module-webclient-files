@@ -1,0 +1,124 @@
+.panel.files {
+  .file_states {
+    margin-top: -23px;
+    position: absolute;
+    right: 8px;
+    left: 8px;
+    z-index: 2;
+
+    .file_encrypted_icon,
+    .file_shared_icon,
+    .file_published_icon,
+    .file_favorite_icon {
+      border-radius: 3px;
+      color: #ffffff;
+      cursor: pointer;
+      display: block;
+      float: left;
+      height: 18px;
+      margin-right: 4px;
+      overflow: hidden;
+      position: relative;
+      width: 18px;
+
+      .init-icon-font();
+
+      &:before {
+        display: inline-block;
+        font-size: 18px;
+        height: 100%;
+        width: 100%;
+      }
+    }
+
+    .file_encrypted_icon {
+      background: #555555;
+
+      &:hover {
+        background: #3f3f3f;
+      }
+
+      &:before {
+        content: '\e90a';
+      }
+    }
+
+    .file_shared_icon,
+    .file_published_icon {
+      background: #64aedc;
+
+      &:hover {
+        background: #328dc5;
+      }
+    }
+
+    .file_shared_icon {
+      &:before {
+        content: '\e912';
+      }
+    }
+
+    .file_published_icon {
+      &:before {
+        content: '\e62c';
+      }
+    }
+
+    .file_favorite_icon {
+      color: #ccc;
+      display: none;
+      position: absolute;
+      right: 0;
+      top: -75px;
+
+      .folder & {
+        top: -65px;
+      }
+
+      &:hover {
+        color: #ffb736;
+      }
+
+      &:before {
+        content: '\e652';
+      }
+
+      &.favorite_set {
+        color: #ffb736;
+        display: block;
+
+        &:before {
+          content: '\e61f';
+        }
+      }
+    }
+  }
+
+  .items_sub_list .item:hover .file_states .file_favorite_icon {
+    display: block;
+  }
+
+  .file_shared_with_me_icon {
+    background: #ffffffb3;
+    border-radius: 31px;
+    height: 35px;
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 35px;
+
+    .init-icon-font();
+
+    &:before {
+      color: #64aedc;
+      content: '\e912';
+      font-size: 25px;
+      line-height: 35px;
+      text-shadow: 0 0 1px, 0 0 1px;
+    }
+  }
+
+  .list_progress {
+    margin-top: 4px;
+  }
+}
