@@ -1,4 +1,4 @@
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import { isAppModuleConfigured } from '@/commons/utils/appModules'
 import { isClientModuleAvailable } from '@/commons/utils/settings'
@@ -50,7 +50,8 @@ export function useFilesListToolbar(listPanel: FilesListPanelContext) {
   const showRestore = computed(() => listPanel.selectedStorage.value === FILE_STORAGE_TYPE.Trash)
   const showDelete = computed(() => listPanel.selectedStorage.value !== FILE_STORAGE_TYPE.Trash)
 
-  const isRefreshing = computed(() => listPanel.isLoading.value)
+  const isReloading = ref(false)
+  const isRefreshing = computed(() => listPanel.isLoading.value || isReloading.value)
 
   function selectGrid(): void {
     setListView(false)
@@ -60,8 +61,18 @@ export function useFilesListToolbar(listPanel: FilesListPanelContext) {
     setListView(true)
   }
 
-  function refreshFilesList(): void {
-    void listPanel.refreshFilesList()
+  async function refreshFilesList(): Promise<void> {
+    if (isReloading.value) {
+      return
+    }
+
+    isReloading.value = true
+
+    try {
+      await listPanel.refreshFilesList()
+    } finally {
+      isReloading.value = false
+    }
   }
 
   function executeCreatePublicLink(): void {
