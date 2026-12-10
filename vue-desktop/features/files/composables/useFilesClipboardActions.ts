@@ -98,9 +98,9 @@ export function useFilesClipboardActions(listPanel: FilesListPanelContext) {
       return t('FILESCUTCOPYPASTEWEBCLIENTPLUGIN/ACTION_PASTE')
     }
 
-    const names = items.map((item) => item.displayName).join(',<br/>')
+    const names = items.map((item) => item.displayName).join(', ')
 
-    return `${t('FILESCUTCOPYPASTEWEBCLIENTPLUGIN/ACTION_PASTE')}: <br/>${names}`
+    return `${t('FILESCUTCOPYPASTEWEBCLIENTPLUGIN/ACTION_PASTE')}: ${names}`
   })
 
   function invalidateFilesList(): void {

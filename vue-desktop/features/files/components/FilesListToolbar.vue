@@ -73,7 +73,7 @@ onBeforeUnmount(() => {
         <span class="input" :class="{ focus: isSearchFocused }">
           <span
             class="icon search"
-            :title="t('COREWEBCLIENT/ACTION_SEARCH')"
+            v-tooltip="'COREWEBCLIENT/ACTION_SEARCH'"
             @click="onSearchSubmit"
           ></span>
           <input
@@ -94,7 +94,7 @@ onBeforeUnmount(() => {
         class="item download"
         data-test-id="files-view-download"
         :class="{ disabled: !toolbar.isDownloadAllowed }"
-        :title="t('COREWEBCLIENT/ACTION_DOWNLOAD_FILE')"
+        v-tooltip="'COREWEBCLIENT/ACTION_DOWNLOAD_FILE'"
         @click="toolbar.executeDownload"
       >
         <span class="icon"></span>
@@ -104,7 +104,7 @@ onBeforeUnmount(() => {
       <span
         class="item checkstate"
         :class="{ process: toolbar.isRefreshing }"
-        v-tooltip="'COREWEBCLIENT/ACTION_REFRESH'"
+        v-tooltip="t('FILESWEBCLIENT/ACTION_RELOAD', undefined, 'Reload')"
         @click="toolbar.refreshFilesList"
       >
         <span class="icon"></span>
@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
         class="item send_files"
         data-test-id="files-send"
         :class="{ disabled: !toolbar.isSendAllowed }"
-        :title="t('FILESWEBCLIENT/ACTION_SEND_FILES')"
+        v-tooltip="'FILESWEBCLIENT/ACTION_SEND_FILES'"
         @click="toolbar.executeSend"
       >
         <span class="icon"></span>
@@ -126,7 +126,7 @@ onBeforeUnmount(() => {
         class="item edit"
         data-test-id="files-menu-rename"
         :class="{ disabled: !toolbar.isRenameAllowed }"
-        :title="t('FILESWEBCLIENT/ACTION_RENAME')"
+        v-tooltip="'FILESWEBCLIENT/ACTION_RENAME'"
         @click="toolbar.executeRename"
       >
         <span class="icon"></span>
@@ -138,7 +138,7 @@ onBeforeUnmount(() => {
         class="item publish"
         data-test-id="files-menu-public-link"
         :class="{ disabled: !toolbar.isPublicLinkAllowed }"
-        :title="t('FILESWEBCLIENT/ACTION_CREATE_PUBLIC_LINK')"
+        v-tooltip="'FILESWEBCLIENT/ACTION_CREATE_PUBLIC_LINK'"
         @click="toolbar.executeCreatePublicLink"
       >
         <span class="icon"></span>
@@ -149,7 +149,7 @@ onBeforeUnmount(() => {
         v-if="toolbar.showSecureShare"
         class="item secure-share"
         :class="{ disabled: !toolbar.isSecureShareAllowed }"
-        :title="t('OPENPGPFILESWEBCLIENT/ACTION_SECURE_SHARE')"
+        v-tooltip="'OPENPGPFILESWEBCLIENT/ACTION_SECURE_SHARE'"
         @click="toolbar.executeSecureShare"
       >
         <span class="icon"></span>
@@ -161,7 +161,7 @@ onBeforeUnmount(() => {
         class="item delete"
         data-test-id="files-delete"
         :class="{ disabled: !toolbar.isDeleteAllowed }"
-        :title="t('COREWEBCLIENT/ACTION_DELETE')"
+        v-tooltip="'COREWEBCLIENT/ACTION_DELETE'"
         @click="toolbar.executeDelete"
       >
         <span class="icon"></span>
@@ -174,7 +174,7 @@ onBeforeUnmount(() => {
         class="item restore"
         data-test-id="files-restore"
         :class="{ disabled: !toolbar.isRestoreAllowed }"
-        :title="t('FILESWEBCLIENT/ACTION_RESTORE')"
+        v-tooltip="'FILESWEBCLIENT/ACTION_RESTORE'"
         @click="toolbar.executeRestore"
       >
         <span class="icon"></span>
@@ -223,7 +223,7 @@ onBeforeUnmount(() => {
         v-if="toolbar.showTeammateShareButtons"
         class="item share"
         :class="{ disabled: !toolbar.isTeammateShareAllowed }"
-        :title="t('SHAREDFILES/ACTION_SHARE')"
+        v-tooltip="'SHAREDFILES/ACTION_SHARE'"
         @click="toolbar.executeTeammateShare"
       >
         <span class="icon"></span>
@@ -234,7 +234,7 @@ onBeforeUnmount(() => {
         v-if="toolbar.showTeammateShareButtons"
         class="item leave-share"
         :class="{ disabled: !toolbar.isLeaveShareAllowed }"
-        :title="t('SHAREDFILES/ACTION_LEAVE_SHARE')"
+        v-tooltip="'SHAREDFILES/ACTION_LEAVE_SHARE'"
         @click="toolbar.executeLeaveShare"
       >
         <span class="icon"></span>
@@ -246,7 +246,7 @@ onBeforeUnmount(() => {
         <span
           class="item cut"
           :class="{ disabled: !toolbar.isCutAllowed }"
-          :title="t('FILESCUTCOPYPASTEWEBCLIENTPLUGIN/ACTION_CUT')"
+          v-tooltip="'FILESCUTCOPYPASTEWEBCLIENTPLUGIN/ACTION_CUT'"
           @click="toolbar.executeCut"
         >
           <span class="icon"></span>
@@ -256,7 +256,7 @@ onBeforeUnmount(() => {
         <span
           class="item copy"
           :class="{ disabled: !toolbar.isCopyAllowed }"
-          :title="t('FILESCUTCOPYPASTEWEBCLIENTPLUGIN/ACTION_COPY')"
+          v-tooltip="'FILESCUTCOPYPASTEWEBCLIENTPLUGIN/ACTION_COPY'"
           @click="toolbar.executeCopy"
         >
           <span class="icon"></span>
@@ -266,7 +266,7 @@ onBeforeUnmount(() => {
         <span
           class="item paste"
           :class="{ disabled: !toolbar.isPasteAllowed }"
-          :title="toolbar.pasteTooltip"
+          v-tooltip="toolbar.pasteTooltip"
           @click="toolbar.executePaste"
         >
           <span class="icon"></span>
