@@ -125,7 +125,7 @@ function isStorageDropDisabled(storage: FileStorage): boolean {
         <span
           v-if="showQuotaBar && quotaState.proc >= 0"
           class="volumer"
-          :title="showQuotaBarTextAsTooltip ? quotaState.description : undefined"
+          v-tooltip="showQuotaBarTextAsTooltip ? quotaState.description : undefined"
         >
           <span class="volumer_container">
             <span class="used" :style="{ width: `${quotaState.proc}%` }"></span>

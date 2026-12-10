@@ -235,7 +235,7 @@ function onCancelClick(event: MouseEvent): void {
       <span
         v-if="isUpload"
         class="cancel"
-        :title="t('COREWEBCLIENT/ACTION_CANCEL')"
+        v-tooltip="'COREWEBCLIENT/ACTION_CANCEL'"
         @click="onCancelClick"
       ></span>
 

@@ -15,7 +15,7 @@ const { isDownloadAllowed, executeDownload } = useFilesToolbarActions(listPanel)
         class="item download"
         data-test-id="files-view-download"
         :class="{ disabled: !isDownloadAllowed }"
-        :title="t('COREWEBCLIENT/ACTION_DOWNLOAD_FILE')"
+        v-tooltip="'COREWEBCLIENT/ACTION_DOWNLOAD_FILE'"
         @click="executeDownload"
       >
         <span class="icon"></span>
