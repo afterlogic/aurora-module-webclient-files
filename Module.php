@@ -127,9 +127,22 @@ class Module extends \Aurora\System\Module\AbstractWebclientModule
                     } else {
 
                         if (\is_array($aHash) && isset($aHash['IsFolder']) && $aHash['IsFolder']) {
+                            if (isset($aHash['Password'])) {
+                                \header('Cache-Control: no-store', true);
+                                if (!$oFilesModule->canAccessPublicFolder($sHash)) {
+                                    $bSubmitted = isset($_POST['FolderPassword']);
+                                    if ($bSubmitted && $oFilesModule->unlockPublicFolder($sHash, $_POST['FolderPassword'])) {
+                                        \header('Location: ?/files-pub/' . rawurlencode($sHash) . '/list', true, 303);
+                                        return '';
+                                    }
 
-                            //executing this method to check access to the Files module methods
-                            $oFilesModule->GetPublicFiles($sHash, $sPath);
+                                    return $this->renderPublicFolderUnlock($bSubmitted);
+                                }
+                            } elseif (!$oFilesModule->canAccessPublicFolder($sHash)) {
+                                throw new \Aurora\System\Exceptions\ApiException(
+                                    \Aurora\System\Notifications::MethodAccessDenied
+                                );
+                            }
 
                             $oApiIntegrator = \Aurora\System\Managers\Integrator::getInstance();
                             if ($oApiIntegrator) {
@@ -244,6 +257,26 @@ class Module extends \Aurora\System\Module\AbstractWebclientModule
 
         \Aurora\Modules\CoreWebclient\Module::Decorator()->SetHtmlOutputHeaders();
         return $sResult;
+    }
+
+    private function renderPublicFolderUnlock(bool $bWrongPassword): string
+    {
+        $oCoreWebclient = \Aurora\Modules\CoreWebclient\Module::Decorator();
+        $oCoreWebclient->SetHtmlOutputHeaders();
+
+        $sTheme = \Aurora\System\Api::GetModuleManager()->getModuleConfigValue('CoreWebclient', 'Theme');
+        $sError = '';
+        if ($bWrongPassword) {
+            \http_response_code(403);
+            $sError = '<p role="alert">' . \htmlspecialchars($oCoreWebclient->i18N('ERROR_ACCESS_DENIED'), ENT_QUOTES, 'UTF-8') . '</p>';
+        }
+
+        return \strtr(\file_get_contents($this->GetPath() . '/templates/PublicFolderUnlock.html'), [
+            '{{Theme}}' => \htmlspecialchars((string) $sTheme, ENT_QUOTES, 'UTF-8'),
+            '{{PasswordLabel}}' => \htmlspecialchars($oCoreWebclient->i18N('LABEL_PASSWORD'), ENT_QUOTES, 'UTF-8'),
+            '{{OpenLabel}}' => \htmlspecialchars($oCoreWebclient->i18N('ACTION_OPEN_LINK'), ENT_QUOTES, 'UTF-8'),
+            '{{Error}}' => $sError
+        ]);
     }
 
     public function GetSettings()

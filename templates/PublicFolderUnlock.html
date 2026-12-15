@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>{{PasswordLabel}}</title>
+		<link rel="stylesheet" href="./static/styles/themes/{{Theme}}/styles.css">
+	</head>
+	<body class="public-page-view">
+		<form method="post" class="public-page-card" data-test-id="public-folder-unlock">
+			<div class="fields">
+				<label for="public-folder-password">{{PasswordLabel}}</label>
+				<input id="public-folder-password" name="FolderPassword" type="password" class="input" autocomplete="off" required autofocus>
+				{{Error}}
+			</div>
+			<div class="buttons">
+				<button class="button" type="submit">{{OpenLabel}}</button>
+			</div>
+		</form>
+	</body>
+</html>
