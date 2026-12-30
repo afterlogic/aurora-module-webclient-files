@@ -38,12 +38,14 @@ function hasModifierKey(event: KeyboardEvent): boolean {
   return event.ctrlKey || event.altKey || event.metaKey
 }
 
+const GRID_SELECTOR = '.panel.files .items_sub_list > .large.attachments'
+
 function isGridView(): boolean {
-  return document.querySelector('.panel.files .items_sub_list.large') !== null
+  return document.querySelector(GRID_SELECTOR) !== null
 }
 
 function getGridColumnCount(): number {
-  const subList = document.querySelector('.panel.files .items_sub_list.large')
+  const subList = document.querySelector(GRID_SELECTOR)
 
   if (!subList) {
     return 1

@@ -102,14 +102,7 @@ function onEmptyAreaClick(event: MouseEvent): void {
       <span class="description">{{ listInfoText }}</span>
     </span>
 
-    <div
-      class="items_sub_list"
-      :class="{
-        large: !isListView,
-        attachments: !isListView,
-        item_list_table_view: isListView,
-      }"
-    >
+    <div class="items_sub_list" :class="{ item_list_table_view: isListView }">
       <template v-if="isListView">
         <FilesFolderListItem
           v-for="folder in folders"
@@ -151,7 +144,7 @@ function onEmptyAreaClick(event: MouseEvent): void {
         />
       </template>
 
-      <template v-else>
+      <div v-else class="large attachments">
         <FilesFolderGridItem
           v-for="folder in folders"
           :key="`folder-${folder.fullPath}`"
@@ -191,7 +184,7 @@ function onEmptyAreaClick(event: MouseEvent): void {
           @cancel-upload="cancelUpload"
         />
         <div class="item helper"></div>
-      </template>
+      </div>
     </div>
   </div>
 </template>
