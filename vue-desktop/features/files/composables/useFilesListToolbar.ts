@@ -38,7 +38,7 @@ export function useFilesListToolbar(listPanel: FilesListPanelContext) {
     () => isTableViewPluginAvailable.value && tableviewSettings.value.enableModule,
   )
 
-  const showSendToMail = computed(() => isAppModuleConfigured('mail'))
+  const showSendToMail = computed(() => isAppModuleConfigured('mail') && window.MailWebclientComposeApi !== undefined)
 
   const isExternalStorage = computed(() =>
     isExternalFileStorage(listPanel.selectedStorage.value, storages.value),

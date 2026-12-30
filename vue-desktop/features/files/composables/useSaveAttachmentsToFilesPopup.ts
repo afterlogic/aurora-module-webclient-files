@@ -1,6 +1,6 @@
 import { useModal } from '@/commons/composables/useModal'
 import { ModalDismissedError } from '@/commons/store/modal.types'
-import type { MailAttachment } from '@/features/mail/utils/mailAttachment'
+import type { FilesMailAttachment } from '@/commons/types/filesMailIntegration'
 
 import FilesSaveAttachmentsPopup from '../components/FilesSaveAttachmentsPopup.vue'
 
@@ -9,7 +9,7 @@ export function useSaveAttachmentsToFilesPopup() {
 
   async function openSaveAttachmentsToFilesPopup(
     accountId: number,
-    attachments: MailAttachment[],
+    attachments: FilesMailAttachment[],
   ): Promise<void> {
     try {
       await modal.openModal<void>(

@@ -7,7 +7,7 @@ import { useReportPanel } from '@/commons/composables/useReportPanel'
 import { t } from '@/commons/i18n/i18n'
 import { useAppHeaderStore } from '@/commons/store/appHeader.store'
 import { ModalDismissedError } from '@/commons/store/modal.types'
-import type { MailAttachment } from '@/features/mail/utils/mailAttachment'
+import type { FilesMailAttachment } from '@/commons/types/filesMailIntegration'
 import { shouldOfferParanoidUpload } from '@/features/paranoid-encryption/utils/paranoidSettings'
 
 import FilesCreateFolderPopup from './FilesCreateFolderPopup.vue'
@@ -32,7 +32,7 @@ import { isZipFolder } from '../utils/zipFolderSupport'
 
 const props = defineProps<{
   accountId: number
-  attachments: MailAttachment[]
+  attachments: FilesMailAttachment[]
 }>()
 
 const { resolve, reject } = useModalInstance()
@@ -164,7 +164,7 @@ async function executeCreateFolder(): Promise<void> {
   }
 }
 
-function startPseudoProgress(attachments: MailAttachment[], progressPercent: number): void {
+function startPseudoProgress(attachments: FilesMailAttachment[], progressPercent: number): void {
   for (const attachment of attachments) {
     listPanel.addUploadPlaceholder({
       uploadUid: attachment.hash,
@@ -175,7 +175,7 @@ function startPseudoProgress(attachments: MailAttachment[], progressPercent: num
   }
 }
 
-function finishPseudoProgress(attachments: MailAttachment[], success: boolean): void {
+function finishPseudoProgress(attachments: FilesMailAttachment[], success: boolean): void {
   for (const attachment of attachments) {
     listPanel.completeUploadPlaceholder(attachment.hash, success)
   }
@@ -212,7 +212,7 @@ async function closeAfterSuccess(count: number): Promise<void> {
 /**
  * Legacy `saveToFolder`: fake 20% upload rows + MailSaveAttachmentsToFilesPlugin::Save.
  */
-async function saveToFolderPlain(attachments: MailAttachment[]): Promise<void> {
+async function saveToFolderPlain(attachments: FilesMailAttachment[]): Promise<void> {
   startPseudoProgress(attachments, 20)
 
   showLoading()
@@ -266,7 +266,7 @@ async function mapPool<T>(
  * Legacy `encryptAndSaveToFolder` + `encryptBlob`:
  * download attachment → encrypt upload (EncryptWithoutConfirm) with list progress.
  */
-async function encryptAndSaveToFolder(attachments: MailAttachment[]): Promise<void> {
+async function encryptAndSaveToFolder(attachments: FilesMailAttachment[]): Promise<void> {
   startPseudoProgress(attachments, 10)
 
   showLoading()

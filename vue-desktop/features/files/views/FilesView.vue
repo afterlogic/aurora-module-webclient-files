@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { computed, provide } from 'vue'
-import { useRouter } from 'vue-router'
 
 import AppLayout from '@/commons/components/AppLayout.vue'
 import AppSplitPanels from '@/commons/components/AppSplitPanels.vue'
-import { registerMailWebclientComposeApi } from '@/features/mail-compose/utils/composePublicApi'
 
 import FilesListPanel from '../components/FilesListPanel.vue'
 import FilesStoragesPanel from '../components/FilesStoragesPanel.vue'
@@ -16,9 +14,6 @@ import { useFilesHotkeys } from '../composables/useFilesHotkeys'
 import { useFilesListPanel } from '../composables/useFilesListPanel'
 import { useFilesRoute } from '../composables/useFilesRoute'
 import { useFilesToolbarActions } from '../composables/useFilesToolbarActions'
-
-const router = useRouter()
-registerMailWebclientComposeApi(router)
 
 const filesRoute = useFilesRoute()
 const listPanel = useFilesListPanel({ route: filesRoute })

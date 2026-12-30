@@ -1,12 +1,10 @@
 import { computed } from 'vue'
-import { useRouter } from 'vue-router'
 
 import { queryClient } from '@/api-client'
 import { useModal } from '@/commons/composables/useModal'
 import { t } from '@/commons/i18n/i18n'
 import { ModalDismissedError } from '@/commons/store/modal.types'
-import { sendStorageFilesToComposeMessage } from '@/features/mail-compose/utils/composePublicApi'
-import type { StorageFileForCompose } from '@/features/mail-compose/types/storageFileForCompose'
+import type { SaveFilesAsTempFileSourceItem } from '@/commons/queries/saveFilesAsTempFiles.mutation'
 
 import FilesRenamePopup from '../components/FilesRenamePopup.vue'
 import { FILE_STORAGE_TYPE } from '../config/fileStorageTypes'
@@ -47,7 +45,6 @@ function getItemName(item: FileFileItem | FileFolderItem): string {
 }
 
 export function useFilesToolbarActions(listPanel: FilesListPanelContext) {
-  const router = useRouter()
   const modal = useModal()
   const { settings: filesSettings } = useFilesSettings()
   const renameMutation = useRenameItemMutation()
@@ -151,14 +148,14 @@ export function useFilesToolbarActions(listPanel: FilesListPanelContext) {
       return
     }
 
-    const files: StorageFileForCompose[] = selectedFiles.value.map((file) => ({
+    const files: SaveFilesAsTempFileSourceItem[] = selectedFiles.value.map((file) => ({
       Storage: file.storageType,
       Path: file.path,
       Name: getItemName(file),
       IsEncrypted: file.isEncrypted,
     }))
 
-    await sendStorageFilesToComposeMessage(router, files)
+    await window.MailWebclientComposeApi?.sendStorageFilesToCompose(files)
   }
 
   function buildRenameValidationError(
